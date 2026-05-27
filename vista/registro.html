@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="formulario">
+    <h2 class="titulo">Registrarse</h2>
+    <form id="form_registro" method="POST" enctype="multipart/form-data">
+        <div id="texto">
+            <label>Nombre</label>
+            <label>Correo electronico</label>
+            <label>Constraseña</label>
+            <label>Repetir constraseña</label>
+            <label>Foto de perfil</label>
+        </div>
+        <div id="campos">
+            <input id="nombre" class="rellenar "type="text" name="nombre" placeholder="Nombre...">
+            <input id="email" class="rellenar "type="text" name="email" placeholder="Email@gmail.com...">
+            <input id="pass" class="rellenar "type="password" name="contrasena" placeholder="Contraseña...">
+            <input id="pass2" class="rellenar "type="password" name="rContrasena" placeholder="Repetir contraseña...">
+            <input type="file" id="archivo" name="uploadedFile" />
+        </div>
+        <div id="enviar">
+            <input type="submit" value="Enviar">
+        </div>
+    </form>
+    <a href="index.html">Iniciar Sesion</a>
+</div>
+<script>
+    document.getElementById('form_registro').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const fileInput = form.uploadedFile;
+    const file = fileInput.files[0];
+    
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        const data = {
+            usr_name: form.nombre.value,
+            usr_email: form.email.value,
+            usr_pass: form.contrasena.value,
+            imagen: event.target.result // base64
+        };
+        
+        console.log(JSON.stringify(data));
+        
+        fetch('../controlador/api.php/usuarios', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+        .then(async response => {
+            const resJson = await response.json();
+            if (!response.ok) {
+                throw new Error(resJson.error || 'Error desconocido');
+            }
+            return resJson;
+        })
+        .then(success => {
+            alert('Usuario registrado correctamente');
+            location.reload();
+        })
+        .catch(error => {
+            alert(error.message);
+            console.error(error);
+        });
+    };
+    reader.readAsDataURL(file);
+});
+</script>
+
+</body>
+</html>

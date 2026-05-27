@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="principal">
+        <img id="fotoPerfil" class="foto-perfil" src="" alt="Imagen de perfil">
+        <span id="nombre" class="perfil-texto"></span>
+        <span id="email"></span>
+    </div>
+    <div class="tabla-contenedor">
+        <div class="tabla-usuarios">
+            <h3>Lista de usuarios</h3>
+            <div id="testBody"></div>
+        </div>
+    </div>
+    <div class="contenidos">
+        <div class="centro">
+            <div class="logout">
+                <button class="cerrar-sesion" onclick="cerrarSesion()">
+                    Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
+ 
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        if (!id) {
+            alert("Usuario no especificado");
+            location.href = "index.html";
+        }
+
+        fetch(`../controlador/api.php/usuarios/${id}`)
+            .then(response => {
+                if (!response.ok) throw new Error("Usuario no encontrado");
+                return response.json();
+            })
+            .then(usuario => {
+                document.getElementById("nombre").innerText = usuario.usr_name;
+                document.getElementById("email").innerText = usuario.usr_email;
+                document.getElementById("fotoPerfil").src =
+                    `../controlador/imagenes/${usuario.imagen}`;
+            })
+            .catch(error => {
+                console.error(error);
+                alert("Error al cargar usuario");
+                location.href = "index.html";
+            });
+
+        function cerrarSesion() {
+            location.href = "index.html";
+        }
+    </script>
+
+	<script>
+        // Define la URL de la API
+        const apiUrl = '../controlador/api.php/usuarios';
+        // Ejecuta la solicitud GET a la API para obtener los usuarios
+        fetch(apiUrl)
+        .then(response => {
+            if (!response.ok) {
+            throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log(data);
+            // Llama a la función para cargar los usuarios en la tabla HTML
+            loadUsuarios(data);
+        })
+        .catch(error => {
+            console.error('Error:', );
+        });
+    </script>
+
+    <!-- Función para cargar los usuarios en una tabla HTML -->
+    <script>
+    function loadUsuarios(data) {
+        let table = document.createElement("table");
+        table.border = "1";
+        let headers = ["Nombre", "Email", "Imágen"];
+        let headerRow = table.insertRow();
+        headers.forEach(h => {
+            let th = document.createElement("th");
+            th.innerHTML = h;
+            headerRow.appendChild(th);
+        });
+        data.forEach(u => {
+            let row = table.insertRow();
+            row.insertCell().innerHTML = `<img src='../controlador/imagenes/${u.imagen}' alt='No encontrada'>`;
+            row.insertCell().innerHTML = `<a href="perfil.html?id=${u.id}">${u.usr_name}</a>`;
+            row.insertCell().innerHTML = u.usr_email;
+            
+        });
+        let dvTable = document.getElementById("testBody");
+        dvTable.innerHTML = "";
+        dvTable.appendChild(table);
+    }
+    </script>
+
+</body>
+</html>

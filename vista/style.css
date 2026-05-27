@@ -1,0 +1,192 @@
+body {
+    background-color: #F6F9F6;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.titulo {
+    text-align: center;
+    border-radius: 8px;
+    background-color: #9B59B6;
+    color: #FFFFFF;
+    padding-bottom: 5px;
+    padding-top: 5px;
+}
+
+a {
+    color: #9B59B6;
+    text-decoration: none;
+}
+
+.formulario {
+    background-color: #FFE6E6;
+    border-radius: 10px;
+    padding: 20px;
+    padding-top: 5px;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+input.rellenar {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 5px;
+    border: 2px solid #D1C4E9;
+    border-radius: 4px;
+    box-sizing: border-box;
+    height: 30px;
+    line-height: 20px;
+}
+
+#texto {
+    display: inline-block;
+    vertical-align: top;
+    width: 49%;
+}
+
+#campos {
+    display: inline-block;
+    vertical-align: top;
+    width: 49%;
+}
+
+label {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 5px 2px;
+    background-color: #D1C4E9;
+    color: #4A4A4A;
+    border-radius: 4px;
+    box-sizing: border-box;
+    height: 30px;
+    line-height: 20px;
+}
+
+#archivo {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#enviar {
+    margin-top: 10px;
+    text-align: center;
+}
+
+input[type=submit] {
+    text-align: center;
+    border: 2px solid #8E44AD;
+    background-color: #8E44AD;
+    border-radius: 5px;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+input[type=submit]:hover {
+    border: 2px solid #682a83;
+    background-color: #682a83;
+}
+
+
+.aviso {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30%;
+    text-align: center;
+    border-radius: 8px;
+    background-color: #9B59B6;
+    color: #FFFFFF;
+    padding-bottom: 5px;
+    padding-top: 5px;
+}
+
+.principal {
+    display: flex;           /* Hace que imagen y texto estén en fila */
+    align-items: center;     /* Centra verticalmente */
+    border-radius: 8px;
+    background-color: #9B59B6;
+    color: #FFFFFF;
+    padding: 10px;           /* Padding uniforme arriba/abajo */
+    gap: 15px;               /* Espacio entre imagen y texto */
+}
+
+.foto-perfil {
+    width: 150px;       /* Tamaño de la imagen */
+    height: 150px;      /* Igual que el ancho para ser cuadrada */
+    border-radius: 50%; /* Circular */
+    object-fit: cover;  /* Ajusta la imagen sin deformar */
+}
+
+.perfil-texto {
+    display: flex;      /* Permite centrar verticalmente si fuera necesario */
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    height: 100%;       /* Ocupa toda la altura del contenedor flex */
+}
+
+.cerrar-sesion {
+    background-color: #9B59B6;
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 10px;
+    gap: 15px;
+}
+
+.cerrar-sesion:hover {
+    background-color: #682a83;
+}
+
+.tabla-contenedor{
+    margin-top: 5%;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: flex-end;
+}
+
+.tabla-usuarios {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    background-color: #D1C4E9;
+    border-radius: 8px;
+}
+
+.contenidos {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 20px;
+}
+
+.centro {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.logout {
+    display: flex;
+    align-items: center;
+}
+
+.tabla-usuarios img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.tabla-usuarios td {
+    text-align: center;
+    vertical-align: middle;
+}

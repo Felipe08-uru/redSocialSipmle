@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="formulario">
+    <h2 class="titulo">Iniciar Sesion</h2>
+    <form id="form_login" method="POST">
+        <div id="texto">
+            <label>Nombre</label>
+            <label>Correo electronico</label>
+            <label>Constraseña</label>
+        </div>
+        <div id="campos">
+            <input id="nombre" class="rellenar" type="text" name="nombre" placeholder="Nombre...">
+            <input id="email" class="rellenar" type="text" name="email" placeholder="Email@gmail.com...">
+            <input id="contraseña" class="rellenar" type="password" name="contrasena" placeholder="Contraseña...">
+        </div>
+        <div id="enviar">
+            <input type="submit" value="Enviar">
+        </div>
+    </form>
+    <a href="registro.html">Registrarse</a>
+</div>
+<script>
+    document.getElementById('form_login').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const form = e.target;
+        const data = {
+            usr_email: form.email.value,
+            usr_pass: form.contrasena.value
+        };
+        fetch('../controlador/api.php/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                localStorage.setItem("usuario", JSON.stringify(data.usuario));
+                alert('Inicio de sesión exitoso');
+                const id = data.success[2];
+                location.href = `perfil.html?id=${id}`;
+            } else {
+                alert('Error al iniciar sesión: datos incorrectos');
+            }
+        })
+        .catch(error => {
+            alert('Error al iniciar sesión');
+            console.error(error);
+        });
+    });
+</script>
+</body>
+</html>
